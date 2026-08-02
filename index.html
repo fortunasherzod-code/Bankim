@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Nikoh Bank - Demo loyiha, haqiqiy moliyaviy xizmat emas.">
+    <meta name="theme-color" content="#0a0a1a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="data:application/json,{}">
+    <title>NIKOH BANK • Premium Demo</title>
+
+    <!-- Fonts & Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- GSAP & Chart.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js">
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js">
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js">
+    </script>
+
+    <style>
+        /* ============ CSS CUSTOM PROPERTIES ============ */
+        :root {
+            --font-primary: 'Space Grotesk', 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --font-ui: 'Inter', sans-serif;
+            --transition-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+            --transition-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --radius-sm: 12px;
+            --radius-md: 18px;
+            --radius-lg: 24px;
+            --radius-xl: 32px;
+            --radius-full: 9999px;
+            --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.18);
+            --shadow-neu: 8px 8px 24px rgba(0, 0, 0, 0.3), -6px -6px 20px rgba(255, 255, 255, 0.04);
+            --shadow-neu-inset: inset 4px 4px 12px rgba(0, 0, 0, 0.4), inset -3px -3px 10px rgba(255, 255, 255, 0.03);
+            --glass-bg: rgba(255, 255, 255, 0.04);
+            --glass-border: rgba(255, 255, 255, 0.10);
+            --glass-blur: blur(28px);
+            --aurora-1: #6c3ce0;
+            --aurora-2: #c94bd0;
+            --aurora-3: #3b8beb;
+            --aurora-4: #00c9a7;
+            --accent: #7c4dff;
+            --accent-glow: rgba(124, 77, 255, 0.5);
+            --text-primary: #f0f0f5;
+            --text-secondary: #b0b0c0;
+            --text-muted: #777790;
+            --bg-deep: #080816;
+            --bg-surface: #0f0f22;
+            --bg-elevated: #161630;
+            --danger: #ff4d6a;
+            --success: #00d68f;
+            --warning: #ffb347;
+            --info: #4dc9f6;
+        }
+
+        [data-theme="light"] {
+            --glass-bg: rgba(255, 255, 255, 0.55);
+            --glass-border: rgba(0, 0, 0, 0.08);
+            --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.08);
+            --shadow-neu: 8px 8px 20px rgba(0, 0, 0, 0.08), -6px -6px 18px rgba(255, 255, 255, 0.9);
+            --shadow-neu-inset: inset 4px 4px 10px rgba(0, 0, 0, 0.06), inset -3px -3px 8px rgba(255, 255, 255, 0.8);
+            --text-primary: #1a1a2e;
+            --text-secondary: #4a4a60;
+            --text-muted: #8888a0;
+            --bg-deep: #eef0f8;
+            --bg-surface: #ffffff;
+            --bg-elevated: #f5f5fc;
+        }
+
+        /* ============ RESET & BASE ============ */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+            font-size: 15px;
+        }
+        body {
+            font-family: var(--font-primary);
+            background: var(--bg-deep);
+            color: var(--text-primary);
+            min-height: 100vh;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            transition: background 0.5s var(--transition-smooth), color 0.5s var(--transition-smooth);
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+            position: relative;
+        }
+
+        /* ============ AURORA MESH BACKGROUND ============ */
+        .aurora-bg {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .aurora-bg .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.35;
+            animation: floatOrb 14s infinite ease-in-out;
+        }
+        .aurora-bg .orb:nth-child(1) {
+            width: 55vw;
+            height: 55vw;
+            max-width: 700px;
+            max-height: 700px;
+            background: var(--aurora-1);
+            top: -18%;
+            left: -15%;
+            animation-delay: 0s;
+        }
+        .aurora-bg .orb:nth-child(2) {
+            width: 45vw;
+            height: 45vw;
+            max-width: 550px;
+            max-height: 550px;
+            background: var(--aurora-2);
+            top: 40%;
+            right: -12%;
+            animation-delay: -5s;
+            animation-duration: 16s;
+        }
+        .aurora-bg .orb:nth-child(3) {
+            width: 40vw;
+            height: 40vw;
+            max-width: 500px;
+            max-height: 500px;
+            background: var(--aurora-3);
+            bottom: -20%;
+            left: 25%;
+            animation-delay: -9s;
+            animation-duration: 18s;
+        }
+        .aurora-bg .orb:nth-child(4) {
+            width: 30vw;
+            height: 30vw;
+            max-width: 350px;
+            max-height: 350px;
+            background: var(--aurora-4);
+            top: 55%;
+            left: 50%;
+            animation-delay: -3s;
+            animation-duration: 12s;
+            opacity: 0.25;
+        }
+        @keyframes floatOrb {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            25% {
+                transform: translate(6vw, -4vw) scale(1.15);
+            }
+            50% {
+                transform: translate(-3vw, 5vw) scale(0.9);
+            }
+            75% {
+                transform: translate(-5vw, -2vw) scale(1.1);
+            }
+        }
+
+        /* Grid pattern overlay */
+        .grid-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.03;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.5) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        [data-theme="light"] .grid-overlay {
+            opacity: 0.06;
+            background-image: linear-gradient(rgba(0, 0, 0, 0.3) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 0, 0, 0.3) 1px, transparent 1px);
+        }
+
+        /* ============ MAIN APP CONTAINER ============ */
+        .app-container {
+            position: relative;
+            z-index: 1;
+            max-width: 520px;
+            margin: 0 auto;
+            min-height: 100vh;
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            padding: 0 16px 90px;
+        }
+        @media (min-width: 768px) {
+            .app-container {
+                max-width: 720px;
+                padding: 0 24px 100px;
+            }
+        }
+        @media (min-width: 1024px) {
+            .app-container {
+                max-width: 960px;
+                flex-direction: row;
+                gap: 28px;
+                padding: 24px;
+            }
+        }
+
+        /* ============ SCROLLBAR ============ */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+        }
+
+        /* ============ GLASS CARD ============ */
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-glass);
+            transition: all 0.4s var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+        .glass-card:hover {
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+            border-color: rgba(255, 255, 255, 0.18);
+            transform: translateY(-2px);
+        }
+        [data-theme="light"] .glass-card:hover {
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.1);
+            border-color: rgba(0, 0, 0, 0.14);
+        }
+        .glass-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            transition: left 0.7s var(--transition-smooth);
+            pointer-events: none;
+        }
+        .glass-card:hover::after {
+            left: 120%;
+        }
+
+        /* ============ NEUMORPHIC ELEMENTS ============ */
+        .neu-btn {
+            background: var(--bg-surface);
+            border: none;
+            border-radius: var(--radius-full);
+            padding: 12px 24px;
+            font-family: var(--font-primary);
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            cursor: pointer;
+            box-shadow: var(--shadow-neu);
+            transition: all 0.3s var(--transition-bounce);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.02em;
+        }
+        .neu-btn:active {
+            box-shadow: var(--shadow-neu-inset);
+            transform: scale(0.96);
+        }
+        .neu-btn.accent {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 6px 20px var(--accent-glow);
+        }
+        .neu-btn.accent:active {
+            box-shadow: inset 2px 2px 10px rgba(0, 0, 0, 0.4), 0 2px 8px var(--accent-glow);
+            transform: scale(0.96);
+        }
+        .neu-circle {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--bg-surface);
+            box-shadow: var(--shadow-neu);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s var(--transition-bounce);
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            border: none;
+        }
+        .neu-circle:active {
+            box-shadow: var(--shadow-neu-inset);
+            transform: scale(0.92);
+        }
+
+        /* ============ 3D CARD ============ */
+        .card-3d {
+            perspective: 800px;
+        }
+        .card-3d-inner {
+            background: linear-gradient(135deg, #1a1a3a 0%, #0d0d28 40%, #1a0a2e 100%);
+            border: 1.5px solid rgba(255, 255, 255, 0.15);
+            border-radius: var(--radius-lg);
+            padding: 22px 24px;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: transform 0.5s var(--transition-smooth);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            cursor: pointer;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .card-3d-inner:hover {
+            transform: rotateX(2deg) rotateY(-3deg) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.5);
+        }
+        .card-3d-inner .chip {
+            width: 42px;
+            height: 32px;
+            background: linear-gradient(135deg, #ffd700, #ffaa00);
+            border-radius: 6px;
+            opacity: 0.9;
+        }
+        .card-3d-inner .card-number {
+            font-family: var(--font-mono);
+            font-size: 1.3rem;
+            letter-spacing: 3px;
+        }
+        .card-3d-inner .card-holder {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            opacity: 0.8;
+        }
+        .card-3d-shine {
+            position: absolute;
+            top: -40%;
+            right: -30%;
+            width: 80%;
+            height: 140%;
+            background: radial-gradient(ellipse, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+            transform: rotate(25deg);
+        }
+
+        /* ============ LIQUID BUTTON ============ */
+        .liquid-btn {
+            position: relative;
+            background: linear-gradient(135deg, var(--accent), #9b59ff);
+            border: none;
+            color: #fff;
+            font-family: var(--font-primary);
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 14px 32px;
+            border-radius: var(--radius-full);
+            cursor: pointer;
+            overflow: hidden;
+            letter-spacing: 0.03em;
+            transition: all 0.3s var(--transition-smooth);
+            box-shadow: 0 8px 28px var(--accent-glow);
+        }
+        .liquid-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.7s, height 0.7s;
+        }
+        .liquid-btn:active::before {
+            width: 400px;
+            height: 400px;
+        }
+        .liquid-btn:active {
+            transform: scale(0.95);
+            box-shadow: 0 4px 16px var(--accent-glow);
+        }
+
+        /* ============ GRADIENT BORDERS ============ */
+        .gradient-border {
+            position: relative;
+            border-radius: var(--radius-lg);
+            background: var(--bg-surface);
+        }
+        .gradient-border::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: calc(var(--radius-lg) + 2px);
+            background: linear-gradient(135deg, var(--aurora-1), var(--aurora-2), var(--aurora-3), var(--aurora-4));
+            z-index: -1;
+            animation: rotateGradient 6s linear infinite;
+            background-size: 300% 300%;
+        }
+        @keyframes rotateGradient {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* ============ PIN SCREEN ============ */
+        .pin-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: var(--bg-deep);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            transition: opacity 0.6s var(--transition-smooth), visibility 0.6s;
+        }
+        .pin-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        .pin-dots {
+            display: flex;
+            gap: 16px;
+        }
+        .pin-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 2px solid var(--text-secondary);
+            transition: all 0.3s var(--transition-bounce);
+        }
+        .pin-dot.filled {
+            background: var(--accent);
+            border-color: var(--accent);
+            box-shadow: 0 0 16px var(--accent-glow);
+            transform: scale(1.3);
+        }
+        .pin-pad {
+            display: grid;
+            grid-template-columns: repeat(3, 65px);
+            gap: 12px;
+        }
+        .pin-key {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            border: 2px solid var(--glass-border);
+            background: var(--glass-bg);
+            color: var(--text-primary);
+            font-size: 1.4rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s var(--transition-bounce);
+            font-family: var(--font-primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .pin-key:active {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: scale(0.9);
+            box-shadow: 0 0 20px var(--accent-glow);
+        }
+        .pin-key.fn {
+            font-size: 0.85rem;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+        }
+
+        /* ============ HEADER ============ */
+        .app-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 0;
+            gap: 12px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: transparent;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid transparent;
+            transition: all 0.4s;
+        }
+        .app-header.scrolled {
+            border-bottom: 1px solid var(--glass-border);
+            background: rgba(8, 8, 22, 0.7);
+        }
+        [data-theme="light"] .app-header.scrolled {
+            background: rgba(238, 240, 248, 0.7);
+        }
+        .user-greeting {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--aurora-1), var(--aurora-2));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: #fff;
+            flex-shrink: 0;
+        }
+        .greeting-text .name {
+            font-weight: 700;
+            font-size: 1rem;
+            line-height: 1.2;
+        }
+        .greeting-text .sub {
+            font-size: 0.78rem;
+            color: var(--text-secondary);
+        }
+
+        /* ============ SIDEBAR (mobile bottom nav) ============ */
+        .bottom-nav {
+            position: fixed;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 200;
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-full);
+            padding: 6px 8px;
+            display: flex;
+            gap: 4px;
+            box-shadow: var(--shadow-glass);
+            width: fit-content;
+            max-width: 95vw;
+            overflow-x: auto;
+        }
+        .bottom-nav .nav-item {
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s var(--transition-bounce);
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            background: transparent;
+            border: none;
+            position: relative;
+        }
+        .bottom-nav .nav-item.active {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 4px 16px var(--accent-glow);
+        }
+        .bottom-nav .nav-item .badge-dot {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--danger);
+        }
+        @media (min-width: 1024px) {
+            .bottom-nav {
+                position: sticky;
+                top: 100px;
+                left: auto;
+                transform: none;
+                flex-direction: column;
+                border-radius: var(--radius-xl);
+                padding: 12px 8px;
+                gap: 8px;
+                height: fit-content;
+                align-self: flex-start;
+            }
+            .app-container {
+                padding-bottom: 24px;
+            }
+        }
+
+        /* ============ PAGE SECTIONS ============ */
+        .page-section {
+            display: none;
+            animation: fadeSlideIn 0.5s var(--transition-smooth);
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ============ SKELETON LOADING ============ */
+        .skeleton {
+            background: linear-gradient(90deg, var(--bg-elevated) 25%, rgba(255, 255, 255, 0.05) 50%, var(--bg-elevated) 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: 8px;
+        }
+        @keyframes shimmer {
+            0% {
+                background-position: 200% 0;
+            }
+            100% {
+                background-position: -200% 0;
+            }
+        }
+
+        /* ============ TOAST ============ */
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9998;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .toast {
+            background: var(--bg-elevated);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-md);
+            padding: 14px 20px;
+            color: var(--text-primary);
+            font-weight: 500;
+            box-shadow: var(--shadow-glass);
+            animation: slideInRight 0.4s var(--transition-bounce), fadeOut 0.3s 2.5s forwards;
+            max-width: 350px;
+            font-size: 0.9rem;
+        }
+        @keyframes slideInRight {
+            from {
+                transform: translateX(120%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                transform: translateX(60px);
+            }
+        }
+
+        /* ============ MODAL ============ */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 9000;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        .modal-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            background: var(--bg-surface);
+            border-radius: var(--radius-xl);
+            padding: 28px 24px;
+            max-width: 420px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--glass-border);
+        }
+
+        /* ============ UTILITY ============ */
+        .text-accent {
+            color: var(--accent);
+        }
+        .text-muted {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+        .fw-700 {
+            font-weight: 700;
+        }
+        .fw-900 {
+            font-weight: 900;
+        }
+        .mono {
+            font-family: var(--font-mono);
+        }
+        .ripple {
+            position: relative;
+            overflow: hidden;
+        }
+        .ripple::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 10%, transparent 10%);
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0;
+            transition: opacity 0.4s, background-size 0.4s;
+            background-size: 0% 0%;
+        }
+        .ripple:active::after {
+            background-size: 200% 200%;
+            opacity: 1;
+            transition: background-size 0s, opacity 0.2s;
+        }
+        .demo-badge {
+            display: inline-block;
+            background: rgba(255, 180, 50, 0.2);
+            color: var(--warning);
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: var(--radius-full);
+            letter-spacing: 0.05em;
+            border: 1px solid rgba(255, 180, 50, 0.35);
+        }
+        .balance-large {
+            font-size: 2.8rem;
+            font-weight: 900;
+            letter-spacing: -0.02em;
+            font-family: var(--font-mono);
+            transition: all 0.3s;
+        }
+        @media (max-width: 380px) {
+            .balance-large {
+                font-size: 2.2rem;
+            }
+        }
+        .blur-balance {
+            filter: blur(14px);
+            user-select: none;
+            transition: filter 0.4s;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============ AURORA BACKGROUND ============ -->
+    <div class="aurora-bg">
+        <div class="orb"></div><div class="orb"></div><div class="orb"></div><div class="orb"></div>
+    </div>
+    <div class="grid-overlay"></div>
+
+    <!-- ============ PIN OVERLAY ============ -->
+    <div class="pin-overlay" id="pinOverlay">
+        <div style="font-size:2rem;">🔐</div>
+        <h3 style="font-weight:700;">PIN kiriting</h3>
+        <p class="text-muted">Demo PIN: <b>1234</b></p>
+        <div class="pin-dots" id="pinDots">
+            <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+        </div>
+        <div class="pin-pad" id="pinPad"></div>
+        <button class="neu-btn fn" style="margin-top:8px;font-size:0.85rem;" onclick="resetPin()">
+            <i class="fa-solid fa-arrow-left"></i> Bekor qilish
+        </button>
+    </div>
+
+    <!-- ============ TOAST CONTAINER ============ -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ============ MODAL OVERLAY ============ -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal-content" id="modalContent"></div>
+    </div>
+
+    <!-- ============ APP CONTAINER ============ -->
+    <div class="app-container" id="appContainer">
+
+        <!-- HEADER -->
+        <header class="app-header" id="appHeader">
+            <div class="user-greeting">
+                <div class="avatar">SH</div>
+                <div class="greeting-text">
+                    <div class="name">Sherzodbek Qoxxorov</div>
+                    <div class="sub">Hisob: 775309208</div>
+                </div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+                <button class="neu-circle" onclick="toggleTheme()" title="Dark/Light">
+                    <i class="fa-solid fa-moon" id="themeIcon"></i>
+                </button>
+                <button class="neu-circle" onclick="openNotifications()" title="Bildirishnomalar">
+                    <i class="fa-solid fa-bell"></i>
+                    <span class="badge-dot" style="position:absolute;top:10px;right:10px;"></span>
+                </button>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT AREA -->
+        <main style="flex:1;padding-top:4px;" id="mainContent">
+            <!-- Dashboard -->
+            <section class="page-section active" id="page-dashboard">
+                <div class="glass-card" style="padding:20px;margin-bottom:16px;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                        <span class="demo-badge">💳 DEMO BALANS</span>
+                        <button class="neu-circle" style="width:36px;height:36px;font-size:0.9rem;" onclick="toggleBalanceVisibility()" id="toggleBalBtn">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                    <div class="balance-large" id="balanceDisplay" style="margin:12px 0 4px;">12 450 000</div>
+                    <div style="font-size:0.85rem;color:var(--text-secondary);">so'm</div>
+                    <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
+                        <button class="neu-btn accent ripple" style="flex:1;min-width:90px;" onclick="showAddMoneyModal()">
+                            <i class="fa-solid fa-plus"></i> Qo'shish
+                        </button>
+                        <button class="neu-btn ripple" style="flex:1;min-width:90px;" onclick="showSubtractMoneyModal()">
+                            <i class="fa-solid fa-minus"></i> Yechish
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 3D Card -->
+                <div class="card-3d" style="margin-bottom:16px;">
+                    <div class="card-3d-inner" id="demoCard3D" onclick="switchCardDesign()">
+                        <div class="card-3d-shine"></div>
+                        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+                            <div class="chip"></div>
+                            <i class="fa-brands fa-cc-visa" style="font-size:2rem;opacity:0.8;"></i>
+                        </div>
+                        <div class="card-number" style="margin-top:8px;">•••• •••• •••• 9208</div>
+                        <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+                            <div>
+                                <div class="card-holder">QOXXOROV SHERZODBEK</div>
+                                <div style="font-size:0.7rem;opacity:0.7;">12/27</div>
+                            </div>
+                            <div style="font-size:1.5rem;">💳</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;">
+                    <button class="neu-circle" style="width:auto;height:auto;padding:14px 8px;flex-direction:column;gap:4px;font-size:0.7rem;font-weight:600;border-radius:var(--radius-md);" onclick="navigateTo('page-transfers')">
+                        <i class="fa-solid fa-paper-plane" style="font-size:1.3rem;"></i> O'tkazma
+                    </button>
+                    <button class="neu-circle" style="width:auto;height:auto;padding:14px 8px;flex-direction:column;gap:4px;font-size:0.7rem;font-weight:600;border-radius:var(--radius-md);" onclick="navigateTo('page-payments')">
+                        <i class="fa-solid fa-receipt" style="font-size:1.3rem;"></i> To'lov
+                    </button>
+                    <button class="neu-circle" style="width:auto;height:auto;padding:14px 8px;flex-direction:column;gap:4px;font-size:0.7rem;font-weight:600;border-radius:var(--radius-md);" onclick="navigateTo('page-deposit')">
+                        <i class="fa-solid fa-piggy-bank" style="font-size:1.3rem;"></i> Omonat
+                    </button>
+                    <button class="neu-circle" style="width:auto;height:auto;padding:14px 8px;flex-direction:column;gap:4px;font-size:0.7rem;font-weight:600;border-radius:var(--radius-md);" onclick="navigateTo('page-stats')">
+                        <i class="fa-solid fa-chart-pie" style="font-size:1.3rem;"></i> Stat
+                    </button>
+                </div>
+
+                <!-- Chart -->
+                <div class="glass-card" style="padding:16px;margin-bottom:16px;">
+                    <h6 style="font-weight:700;margin-bottom:10px;">📊 Oylik xarajat</h6>
+                    <canvas id="chartExpenses" height="180"></canvas>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="glass-card" style="padding:16px;margin-bottom:16px;">
+                    <h6 style="font-weight:700;margin-bottom:12px;">🕐 So'nggi tranzaksiyalar</h6>
+                    <div id="transactionsList">
+                        <div class="skeleton" style="height:44px;margin-bottom:8px;"></div>
+                        <div class="skeleton" style="height:44px;margin-bottom:8px;"></div>
+                        <div class="skeleton" style="height:44px;margin-bottom:8px;"></div>
+                    </div>
+                </div>
+                <p class="text-muted" style="text-align:center;margin:8px 0 20px;">Demo loyiha — haqiqiy moliyaviy xizmat emas.</p>
+            </section>
+
+            <!-- Other pages (placeholders) -->
+            <section class="page-section" id="page-cards"><div class="glass-card" style="padding:24px;text-align:center;"><h4>💳 Demo Kartalar</h4><p class="text-muted">Karta dizaynini almashtirish uchun bosing</p><div class="card-3d" style="margin:16px 0;"><div class="card-3d-inner" onclick="switchCardDesign()"><div class="card-3d-shine"></div><div style="display:flex;justify-content:space-between;"><div class="chip"></div><i class="fa-brands fa-cc-mastercard" style="font-size:2rem;"></i></div><div class="card-number">•••• •••• •••• 4556</div><div class="card-holder">QOXXOROV SHERZODBEK</div></div></div><p class="text-muted">Demo loyiha — haqiqiy moliyaviy xizmat emas.</p></div></section>
+            <section class="page-section" id="page-wallet"><div class="glass-card" style="padding:24px;text-align:center;"><h4>👛 Demo Hamyon</h4><p class="text-muted">Raqamli hamyon balansi</p><div class="balance-large">2 800 000</div><p>so'm</p><p class="text-muted">Demo loyiha — haqiqiy moliyaviy xizmat emas.</p></div></section>
+            <section class="page-section" id="page-transfers"><div class="glass-card" style="padding:24px;"><h4>📤 Demo O'tkazmalar</h4><input class="form-control" placeholder="Qabul qiluvchi hisobi" style="margin:10px 0;background:var(--bg-elevated);border:1px solid var(--glass-border);color:var(--text-primary);border-radius:var(--radius-sm);"><input class="form-control" placeholder="Summa" type="number" style="margin:10px 0;background:var(--bg-elevated);border:1px solid var(--glass-border);color:var(--text-primary);border-radius:var(--radius-sm);"><button class="liquid-btn" onclick="createDemoTransaction()">Jo'natish</button><p class="text-muted" style="margin-top:10px;">Demo loyiha — haqiqiy moliyaviy xizmat emas.</p></div></section>
+            <section class="page-section" id="page-payments"><div class="glass-card" style="padding:24px;text-align:center;"><h4>🧾 Demo To'lovlar</h4><p class="text-muted">Kommunal xizmatlar, internet va boshqalar</p><button class="neu-btn" style="margin:4px;">Elektr energiyasi</button><button class="neu-btn" style="margin:4px;">Internet</button><p class="text-muted" style="margin-top:10px;">Demo loyiha — haqiqiy moliyaviy xizmat emas.</p></div></section>
+            <section class="page-section" id="page-deposit"><div class="glass-card" style="padding:24px;text-align:center;"><h4>🏦 Demo Omonat</h4><p class="text-muted">Yillik 24% gacha</p><div class="gradient-border" style="padding:16px;margin:12px 0;"><strong>Muddatli omonat</strong><br>3 oy • 22%</div><p class="text-muted">Demo loyiha — haqiqiy moliyaviy xizmat emas.</p></div></section>
+            <section class="page-section" id="page-credit"><div class="glass-card" style="padding:24px;"><h4>🧮 Demo Kredit Kalkulyatori</h4><label>Summa: <input type="range" min="1000000" max="50000000" step="100000" id="creditRange" value="10000000" style="width:100%;"></label><p id="creditResult">10 000 000 so'm • 24 oy • ~485 000 so'm/oy</p><p class="text-muted">Demo loyiha — haqiqiy moliyaviy xizmat emas.</p></div></section>
+            <section class="page-section" id="page-currency"><div class="glass-card" style="padding:24px;text-align:center;"><h4>💱 Demo Valyuta Kurslari</h4><p>USD: 12 450 so'm</p><p>EUR: 13 680 so'm</p><p>RUB: 138 so'm</p><p class="text-muted">Demo loyiha — haqiqiy moliyaviy xizmat emas.</p></div></section>
+            <section class="page-section" id="page-stats"><div class="glass-card" style="padding:16px;"><h4>📈 Demo Statistika</h4><canvas id="chartIncomeExpense" height="200"></canvas><p class="text-muted" style="text-align:center;">Demo loyiha — haqiqiy moliyaviy xizmat emas.</p></div></section>
+            <section class="page-section" id="page-profile"><div class="glass-card" style="padding:24px;text-align:center;"><div class="avatar" style="width:70px;height:70px;font-size:1.8rem;margin:0 auto;">SH</div><h5>QOXXOROV SHERZODBEK</h5><p>Hisob: 775309208</p><button class="neu-btn" onclick="shareProfile()"><i class="fa-solid fa-share"></i> Share</button><p class="text-muted">Demo loyiha — haqiqiy moliyaviy xizmat emas.</p></div></section>
+            <section class="page-section" id="page-settings"><div class="glass-card" style="padding:24px;"><h4>⚙️ Sozlamalar</h4><label class="form-check-label" style="display:flex;align-items:center;gap:10px;margin:8px 0;"><input type="checkbox" id="darkModeToggle" checked onchange="toggleTheme()"> Dark Mode</label><button class="neu-btn" onclick="resetAllData()">Ma'lumotlarni tozalash</button><p class="text-muted">Demo loyiha — haqiqiy moliyaviy xizmat emas.</p></div></section>
+            <section class="page-section" id="page-notifications"><div class="glass-card" style="padding:24px;"><h4>🔔 Bildirishnomalar</h4><p>📨 Yangi o'tkazma qabul qilindi</p><p>💡 Omonat muddati tugayapti</p><p class="text-muted">Demo loyiha — haqiqiy moliyaviy xizmat emas.</p></div></section>
+            <section class="page-section" id="page-help"><div class="glass-card" style="padding:24px;text-align:center;"><h4>🆘 Yordam</h4><p>FAQ • Aloqa • Qo'llanma</p><p class="text-muted">Demo loyiha — haqiqiy moliyaviy xizmat emas.</p></div></section>
+        </main>
+    </div>
+
+    <!-- ============ BOTTOM NAVIGATION ============ -->
+    <nav class="bottom-nav" id="bottomNav">
+        <button class="nav-item active" data-page="page-dashboard" title="Bosh sahifa"><i class="fa-solid fa-house"></i></button>
+        <button class="nav-item" data-page="page-cards" title="Kartalar"><i class="fa-solid fa-credit-card"></i></button>
+        <button class="nav-item" data-page="page-transfers" title="O'tkazmalar"><i class="fa-solid fa-arrow-right-arrow-left"></i></button>
+        <button class="nav-item" data-page="page-stats" title="Statistika"><i class="fa-solid fa-chart-line"></i></button>
+        <button class="nav-item" data-page="page-settings" title="Sozlamalar"><i class="fa-solid fa-gear"></i></button>
+    </nav>
+
+    <!-- ============ SCRIPTS ============ -->
+    <script>
+        // ============ STATE ============
+        const DEMO_PIN = '1234';
+        let pinEntered = '';
+        let isAuthenticated = false;
+        let balanceVisible = true;
+        let currentBalance = 12450000;
+        let cardDesignIndex = 0;
+        const cardDesigns = [
+            { bg: 'linear-gradient(135deg, #1a1a3a 0%, #0d0d28 40%, #1a0a2e 100%)', icon: 'fa-cc-visa',
+                number: '•••• •••• •••• 9208' },
+            { bg: 'linear-gradient(135deg, #0d1b2a 0%, #1b2838 40%, #0a1628 100%)', icon: 'fa-cc-mastercard',
+                number: '•••• •••• •••• 4556' },
+            { bg: 'linear-gradient(135deg, #1a0a2e 0%, #2d1b4e 40%, #0d0a1a 100%)', icon: 'fa-cc-amex',
+                number: '•••• •••• •••• 7812' },
+        ];
+
+        // ============ DOM REFS ============
+        const pinOverlay = document.getElementById('pinOverlay');
+        const pinDots = document.getElementById('pinDots');
+        const pinPad = document.getElementById('pinPad');
+        const balanceDisplay = document.getElementById('balanceDisplay');
+        const toggleBalBtn = document.getElementById('toggleBalBtn');
+        const toastContainer = document.getElementById('toastContainer');
+        const modalOverlay = document.getElementById('modalOverlay');
+        const modalContent = document.getElementById('modalContent');
+        const appHeader = document.getElementById('appHeader');
+        const themeIcon = document.getElementById('themeIcon');
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const creditRange = document.getElementById('creditRange');
+        const creditResult = document.getElementById('creditResult');
+        const demoCard3D = document.getElementById('demoCard3D');
+        const transactionsList = document.getElementById('transactionsList');
+
+        // ============ INIT ============
+        document.addEventListener('DOMContentLoaded', () => {
+            buildPinPad();
+            loadTransactions();
+            initCharts();
+            setupNavigation();
+            setupScrollListener();
+            setupCreditCalc();
+            updateThemeIcon();
+            // GSAP entrance animation
+            gsap.from('.app-container', { opacity: 0, y: 30, duration: 0.8, ease: 'power3.out' });
+            gsap.from('.bottom-nav', { opacity: 0, y: 40, duration: 0.6, delay: 0.3, ease: 'back.out(1.7)' });
+        });
+
+        // ============ PIN PAD ============
+        function buildPinPad() {
+            const keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', '⌫'];
+            pinPad.innerHTML = keys.map(k => {
+                let cls = 'pin-key';
+                if (k === 'C' || k === '⌫') cls += ' fn';
+                return `<button class="${cls}" data-key="${k}">${k}</button>`;
+            }).join('');
+            pinPad.querySelectorAll('.pin-key').forEach(btn => {
+                btn.addEventListener('click', () => handlePinKey(btn.dataset.key));
+            });
+        }
+
+        function handlePinKey(key) {
+            if (key === 'C') return resetPin();
+            if (key === '⌫') {
+                pinEntered = pinEntered.slice(0, -1);
+            } else if (pinEntered.length < 4) {
+                pinEntered += key;
+            }
+            updatePinDots();
+            if (pinEntered.length === 4) {
+                setTimeout(() => {
+                    if (pinEntered === DEMO_PIN) {
+                        authenticate();
+                    } else {
+                        showToast('❌ Noto\'g\'ri PIN. Qayta urinib ko\'ring.', 'error');
+                        resetPin();
+                        shakeElement(pinOverlay);
+                    }
+                }, 250);
+            }
+        }
+
+        function resetPin() {
+            pinEntered = '';
+            updatePinDots();
+        }
+
+        function updatePinDots() {
+            const dots = pinDots.querySelectorAll('.pin-dot');
+            dots.forEach((d, i) => d.classList.toggle('filled', i < pinEntered.length));
+        }
+
+        function authenticate() {
+            isAuthenticated = true;
+            pinOverlay.classList.add('hidden');
+            showToast('✅ Xush kelibsiz, Sherzodbek!', 'success');
+            gsap.from('.glass-card', { opacity: 0, y: 20, stagger: 0.08, duration: 0.5, ease: 'power2.out' });
+        }
+
+        function shakeElement(el) {
+            gsap.to(el, { x: [-10, 10, -8, 8, -4, 4, 0], duration: 0.5, ease: 'power2.out' });
+        }
+
+        // ============ BALANCE ============
+        function toggleBalanceVisibility() {
+            balanceVisible = !balanceVisible;
+            if (balanceVisible) {
+                balanceDisplay.classList.remove('blur-balance');
+                balanceDisplay.textContent = formatMoney(currentBalance);
+                toggleBalBtn.innerHTML = '<i class="fa-solid fa-eye"></i>';
+            } else {
+                balanceDisplay.classList.add('blur-balance');
+                toggleBalBtn.innerHTML = '<i class="fa-solid fa-eye-slash"></i>';
+            }
+        }
+
+        function formatMoney(amount) {
+            return amount.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+        }
+
+        function updateBalanceDisplay() {
+            if (balanceVisible) {
+                balanceDisplay.textContent = formatMoney(currentBalance);
+            }
+        }
+
+        function showAddMoneyModal() {
+            modalContent.innerHTML = `
+            <h5>💵 Demo pul qo'shish</h5>
+            <input type="number" id="addAmount" class="form-control" placeholder="Summa" value="500000" 
+              style="margin:12px 0;background:var(--bg-elevated);border:1px solid var(--glass-border);color:var(--text-primary);border-radius:var(--radius-sm);">
+            <button class="liquid-btn" onclick="addMoney()" style="width:100%;">Qo'shish</button>
+            <button class="neu-btn" onclick="closeModal()" style="width:100%;margin-top:8px;">Yopish</button>
+          `;
+            modalOverlay.classList.add('show');
+        }
+
+        function showSubtractMoneyModal() {
+            modalContent.innerHTML = `
+            <h5>💸 Demo pul yechish</h5>
+            <input type="number" id="subtractAmount" class="form-control" placeholder="Summa" value="200000"
+              style="margin:12px 0;background:var(--bg-elevated);border:1px solid var(--glass-border);color:var(--text-primary);border-radius:var(--radius-sm);">
+            <button class="liquid-btn" onclick="subtractMoney()" style="width:100%;background:var(--danger);">Yechish</button>
+            <button class="neu-btn" onclick="closeModal()" style="width:100%;margin-top:8px;">Yopish</button>
+          `;
+            modalOverlay.classList.add('show');
+        }
+
+        function addMoney() {
+            const amt = parseInt(document.getElementById('addAmount').value) || 0;
+            if (amt > 0) {
+                currentBalance += amt;
+                updateBalanceDisplay();
+                addTransaction('Pul qo\'shish', amt, 'in');
+                showToast(`✅ ${formatMoney(amt)} so'm qo'shildi`, 'success');
+            }
+            closeModal();
+        }
+
+        function subtractMoney() {
+            const amt = parseInt(document.getElementById('subtractAmount').value) || 0;
+            if (amt > 0 && amt <= currentBalance) {
+                currentBalance -= amt;
+                updateBalanceDisplay();
+                addTransaction('Pul yechish', amt, 'out');
+                showToast(`💸 ${formatMoney(amt)} so'm yechildi`, 'info');
+            } else if (amt > currentBalance) {
+                showToast('⚠️ Mablag\' yetarli emas!', 'error');
+            }
+            closeModal();
+        }
+
+        function closeModal() {
+            modalOverlay.classList.remove('show');
+        }
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) closeModal();
+        });
+
+        // ============ TRANSACTIONS ============
+        let transactions = [
+            { desc: 'Do\'konda xarid', amount: 450000, type: 'out', time: '10:32' },
+            { desc: 'Ish haqi', amount: 8000000, type: 'in', time: '09:15' },
+            { desc: 'Internet to\'lov', amount: 120000, type: 'out', time: 'Kecha' },
+            { desc: 'Kafe', amount: 85000, type: 'out', time: 'Kecha' },
+            { desc: 'O\'tkazma qabul', amount: 1500000, type: 'in', time: '21-fev' },
+        ];
+
+        function addTransaction(desc, amount, type) {
+            transactions.unshift({ desc, amount, type, time: 'Hozir' });
+            if (transactions.length > 20) transactions.pop();
+            loadTransactions();
+        }
+
+        function loadTransactions() {
+            if (!transactionsList) return;
+            transactionsList.innerHTML = transactions.map(t => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--glass-border);">
+              <div>
+                <div style="font-weight:600;">${t.desc}</div>
+                <div class="text-muted">${t.time}</div>
+              </div>
+              <div style="font-weight:700;color:${t.type==='in'?'var(--success)':'var(--danger)'};">
+                ${t.type==='in'?'+':'-'} ${formatMoney(t.amount)} so'm
+              </div>
+            </div>
+          `).join('');
+        }
+
+        function createDemoTransaction() {
+            addTransaction('Demo o\'tkazma', 350000, 'out');
+            if (currentBalance >= 350000) {
+                currentBalance -= 350000;
+                updateBalanceDisplay();
+            }
+            showToast('📤 Demo o\'tkazma yaratildi', 'info');
+            navigateTo('page-dashboard');
+        }
+
+        // ============ CARD DESIGN SWITCH ============
+        function switchCardDesign() {
+            cardDesignIndex = (cardDesignIndex + 1) % cardDesigns.length;
+            const design = cardDesigns[cardDesignIndex];
+            demoCard3D.style.background = design.bg;
+            const iconEl = demoCard3D.querySelector('.fa-brands');
+            if (iconEl) {
+                iconEl.className = 'fa-brands ' + design.icon;
+            }
+            const numEl = demoCard3D.querySelector('.card-number');
+            if (numEl) numEl.textContent = design.number;
+            showToast('💳 Karta dizayni almashtirildi', 'info');
+        }
+
+        // ============ CHARTS ============
+        let chartExpInstance, chartIEInstance;
+
+        function initCharts() {
+            // Expenses chart
+            const ctx1 = document.getElementById('chartExpenses');
+            if (ctx1) {
+                chartExpInstance = new Chart(ctx1, {
+                    type: 'line',
+                    data: {
+                        labels: ['Yan', 'Fev', 'Mar', 'Apr', 'May', 'Iyun'],
+                        datasets: [{
+                            label: 'Xarajat',
+                            data: [3200000, 2800000, 4100000, 3500000, 2900000, 3800000],
+                            borderColor: '#7c4dff',
+                            backgroundColor: 'rgba(124,77,255,0.1)',
+                            fill: true,
+                            tension: 0.4,
+                            pointRadius: 3,
+                            borderWidth: 2.5,
+                        }],
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: { legend: { display: false } },
+                        scales: {
+                            y: { ticks: { color: '#b0b0c0' }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                            x: { ticks: { color: '#b0b0c0' }, grid: { display: false } },
+                        },
+                    },
+                });
+            }
+            // Income/Expense chart
+            const ctx2 = document.getElementById('chartIncomeExpense');
+            if (ctx2) {
+                chartIEInstance = new Chart(ctx2, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Daromad', 'Xarajat', 'Jamg\'arma'],
+                        datasets: [{
+                            data: [65, 25, 10],
+                            backgroundColor: ['#00d68f', '#ff4d6a', '#ffb347'],
+                            borderWidth: 0,
+                        }],
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: { legend: { position: 'bottom', labels: { color: '#b0b0c0' } } },
+                    },
+                });
+            }
+        }
+
+        // ============ NAVIGATION ============
+        function setupNavigation() {
+            const navItems = document.querySelectorAll('.bottom-nav .nav-item');
+            navItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const pageId = item.dataset.page;
+                    navigateTo(pageId);
+                });
+            });
+        }
+
+        function navigateTo(pageId) {
+            document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+            const target = document.getElementById(pageId);
+            if (target) {
+                target.classList.add('active');
+                gsap.from(target, { opacity: 0, y: 15, duration: 0.4, ease: 'power2.out' });
+            }
+            document.querySelectorAll('.bottom-nav .nav-item').forEach(n => n.classList.remove('active'));
+            const navBtn = document.querySelector(`.bottom-nav .nav-item[data-page="${pageId}"]`);
+            if (navBtn) navBtn.classList.add('active');
+            // Re-init stats chart if navigating to stats
+            if (pageId === 'page-stats' && !chartIEInstance) {
+                setTimeout(initCharts, 200);
+            }
+            // Scroll to top
+            document.getElementById('mainContent').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ============ SCROLL LISTENER ============
+        function setupScrollListener() {
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 20) {
+                    appHeader.classList.add('scrolled');
+                } else {
+                    appHeader.classList.remove('scrolled');
+                }
+            });
+        }
+
+        // ============ THEME ============
+        function toggleTheme() {
+            const html = document.documentElement;
+            const current = html.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', next);
+            updateThemeIcon();
+            if (darkModeToggle) darkModeToggle.checked = next === 'dark';
+            showToast(next === 'dark' ? '🌙 Dark mode' : '☀️ Light mode', 'info');
+        }
+
+        function updateThemeIcon() {
+            const current = document.documentElement.getAttribute('data-theme');
+            if (themeIcon) {
+                themeIcon.className = current === 'dark' ? 'fa-solid fa-moon' : 'fa-solid fa-sun';
+            }
+        }
+
+        // ============ CREDIT CALC ============
+        function setupCreditCalc() {
+            if (!creditRange) return;
+            creditRange.addEventListener('input', () => {
+                const val = parseInt(creditRange.value);
+                const monthly = Math.round(val / 24 * 1.02);
+                creditResult.textContent =
+                    `${formatMoney(val)} so'm • 24 oy • ~${formatMoney(monthly)} so'm/oy`;
+            });
+        }
+
+        // ============ TOAST ============
+        function showToast(message, type = 'info') {
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = message;
+            toast.style.borderLeft = `3px solid ${
+          type==='success'?'var(--success)':type==='error'?'var(--danger)':'var(--accent)'
+        }`;
+            toastContainer.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        // ============ NOTIFICATIONS ============
+        function openNotifications() {
+            navigateTo('page-notifications');
+            showToast('🔔 2 ta yangi bildirishnoma', 'info');
+        }
+
+        // ============ SHARE ============
+        function shareProfile() {
+            if (navigator.share) {
+                navigator.share({ title: 'Nikoh Bank Demo', text: 'Demo bank ilovasi', url: window.location.href });
+            } else {
+                navigator.clipboard.writeText(window.location.href).then(() => showToast('📋 Havola nusxalandi!',
+                    'success'));
+            }
+        }
+
+        // ============ RESET ============
+        function resetAllData() {
+            currentBalance = 12450000;
+            transactions = [
+                { desc: 'Do\'konda xarid', amount: 450000, type: 'out', time: '10:32' },
+                { desc: 'Ish haqi', amount: 8000000, type: 'in', time: '09:15' },
+                { desc: 'Internet to\'lov', amount: 120000, type: 'out', time: 'Kecha' },
+                { desc: 'Kafe', amount: 85000, type: 'out', time: 'Kecha' },
+                { desc: 'O\'tkazma qabul', amount: 1500000, type: 'in', time: '21-fev' },
+            ];
+            updateBalanceDisplay();
+            loadTransactions();
+            showToast('🔄 Ma\'lumotlar tiklandi', 'info');
+            closeModal();
+        }
+
+        // ============ PWA SERVICE WORKER (minimal inline registration) ============
+        if ('serviceWorker' in navigator) {
+            // Create a minimal service worker via blob for demo
+            const swCode = `
+            self.addEventListener('install', e => self.skipWaiting());
+            self.addEventListener('activate', e => e.waitUntil(clients.claim()));
+            self.addEventListener('fetch', e => {
+              e.respondWith(
+                caches.match(e.request).then(r => r || fetch(e.request).then(res => {
+                  const clone = res.clone();
+                  caches.open('nikoh-v1').then(c => c.put(e.request, clone));
+                  return res;
+                }).catch(() => caches.match('/index.html')))
+              );
+            });
+          `;
+            const blob = new Blob([swCode], { type: 'application/javascript' });
+            const swUrl = URL.createObjectURL(blob);
+            navigator.serviceWorker.register(swUrl).catch(() => {
+                // Silent fail for demo
+            });
+        }
+
+        // ============ PULL TO REFRESH (simple) ============
+        let touchStartY = 0;
+        document.addEventListener('touchstart', (e) => { touchStartY = e.touches[0].clientY; }, { passive: true });
+        document.addEventListener('touchmove', (e) => {
+            if (window.scrollY === 0 && e.touches[0].clientY - touchStartY > 100) {
+                showToast('🔄 Yangilanmoqda...', 'info');
+                setTimeout(() => {
+                    updateBalanceDisplay();
+                    loadTransactions();
+                    showToast('✅ Yangilandi', 'success');
+                }, 800);
+            }
+        }, { passive: true });
+
+        // ============ SCROLL TO TOP FAB ============
+        const scrollTopFab = document.createElement('button');
+        scrollTopFab.innerHTML = '<i class="fa-solid fa-chevron-up"></i>';
+        scrollTopFab.style.cssText = `
+          position:fixed;bottom:90px;right:20px;z-index:150;
+          width:44px;height:44px;border-radius:50%;border:none;
+          background:var(--accent);color:#fff;font-size:1.2rem;
+          cursor:pointer;box-shadow:0 6px 20px var(--accent-glow);
+          opacity:0;visibility:hidden;transition:all 0.3s;
+          display:flex;align-items:center;justify-content:center;
+        `;
+        document.body.appendChild(scrollTopFab);
+        scrollTopFab.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 400) {
+                scrollTopFab.style.opacity = '1';
+                scrollTopFab.style.visibility = 'visible';
+            } else {
+                scrollTopFab.style.opacity = '0';
+                scrollTopFab.style.visibility = 'hidden';
+            }
+        });
+
+        // ============ INITIAL PIN CHECK ============
+        // PIN screen shows on load; user must enter 1234
+        console.log('🏦 NIKOH BANK DEMO • PIN: 1234 • Demo loyiha — haqiqiy moliyaviy xizmat emas.');
+    </script>
+</body>
+  </html>
